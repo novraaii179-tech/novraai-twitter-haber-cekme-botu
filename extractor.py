@@ -223,33 +223,140 @@ TURKISH_PROVINCES = [
     "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak"
 ]
 
+# İlçe -> (İl, İlçe) Hızlı Haritalama Havuzu
+TURKISH_DISTRICT_MAP: Dict[str, Tuple[str, str]] = {
+    # Adıyaman
+    "kahta": ("Adıyaman", "Kahta"), "besni": ("Adıyaman", "Besni"), "golbasi": ("Adıyaman", "Gölbaşı"),
+    "gerger": ("Adıyaman", "Gerger"), "sincik": ("Adıyaman", "Sincik"), "celikhan": ("Adıyaman", "Çelikhan"),
+    "tut": ("Adıyaman", "Tut"), "samsat": ("Adıyaman", "Samsat"),
+    # İstanbul
+    "kadikoy": ("İstanbul", "Kadıköy"), "besiktas": ("İstanbul", "Beşiktaş"), "sisli": ("İstanbul", "Şişli"),
+    "uskudar": ("İstanbul", "Üsküdar"), "bakirkoy": ("İstanbul", "Bakırköy"), "sariyer": ("İstanbul", "Sarıyer"),
+    "fatih": ("İstanbul", "Fatih"), "beyoglu": ("İstanbul", "Beyoğlu"), "maltepe": ("İstanbul", "Maltepe"),
+    "pendik": ("İstanbul", "Pendik"), "kartal": ("İstanbul", "Kartal"), "atasehir": ("İstanbul", "Ataşehir"),
+    "beylikduzu": ("İstanbul", "Beylikdüzü"), "esenyurt": ("İstanbul", "Esenyurt"), "bagcilar": ("İstanbul", "Bağcılar"),
+    "umraniye": ("İstanbul", "Ümraniye"), "zeytinburnu": ("İstanbul", "Zeytinburnu"), "kucukcekmece": ("İstanbul", "Küçükçekmece"),
+    "basaksehir": ("İstanbul", "Başakşehir"), "tuzla": ("İstanbul", "Tuzla"), "silivri": ("İstanbul", "Silivri"),
+    "catalca": ("İstanbul", "Çatalca"), "buyukcekmece": ("İstanbul", "Büyükçekmece"), "avcilar": ("İstanbul", "Avcılar"),
+    "arnavutkoy": ("İstanbul", "Arnavutköy"), "sancaktepe": ("İstanbul", "Sancaktepe"), "sultanbeyli": ("İstanbul", "Sultanbeyli"),
+    # Ankara
+    "cankaya": ("Ankara", "Çankaya"), "kecioren": ("Ankara", "Keçiören"), "yenimahalle": ("Ankara", "Yenimahalle"),
+    "mamak": ("Ankara", "Mamak"), "etimesgut": ("Ankara", "Etimesgut"), "sincan": ("Ankara", "Sincan"),
+    "altindag": ("Ankara", "Altındağ"), "pursaklar": ("Ankara", "Pursaklar"), "polatli": ("Ankara", "Polatlı"),
+    "beypazari": ("Ankara", "Beypazarı"), "kizilcahamam": ("Ankara", "Kızılcahamam"),
+    # İzmir
+    "karsiyaka": ("İzmir", "Karşıyaka"), "bornova": ("İzmir", "Bornova"), "cigli": ("İzmir", "Çiğli"),
+    "buca": ("İzmir", "Buca"), "gaziemir": ("İzmir", "Gaziemir"), "urla": ("İzmir", "Urla"),
+    "karabaglar": ("İzmir", "Karabağlar"), "bayrakli": ("İzmir", "Bayraklı"), "menemen": ("İzmir", "Menemen"),
+    "torbali": ("İzmir", "Torbalı"), "cesme": ("İzmir", "Çeşme"), "aliaga": ("İzmir", "Aliağa"),
+    "bergama": ("İzmir", "Bergama"), "seferihisar": ("İzmir", "Seferihisar"), "selcuk": ("İzmir", "Selçuk"),
+    # Bursa
+    "nilufer": ("Bursa", "Nilüfer"), "osmangazi": ("Bursa", "Osmangazi"), "yildirim": ("Bursa", "Yıldırım"),
+    "mudanya": ("Bursa", "Mudanya"), "gemlik": ("Bursa", "Gemlik"), "inegol": ("Bursa", "İnegöl"),
+    "orhangazi": ("Bursa", "Orhangazi"), "karacabey": ("Bursa", "Karacabey"), "iznik": ("Bursa", "İznik"),
+    # Antalya
+    "muratpasa": ("Antalya", "Muratpaşa"), "konyaalti": ("Antalya", "Konyaaltı"), "kepez": ("Antalya", "Kepez"),
+    "alanya": ("Antalya", "Alanya"), "manavgat": ("Antalya", "Manavgat"), "kas": ("Antalya", "Kaş"),
+    "kemer": ("Antalya", "Kemer"), "serik": ("Antalya", "Serik"), "kumluca": ("Antalya", "Kumluca"),
+    "finike": ("Antalya", "Finike"), "gazipasa": ("Antalya", "Gazipaşa"),
+    # Adana
+    "seyhan": ("Adana", "Seyhan"), "cukurova": ("Adana", "Çukurova"), "yuregir": ("Adana", "Yüreğir"),
+    "saricam": ("Adana", "Sarıçam"), "ceyhan": ("Adana", "Ceyhan"), "kozan": ("Adana", "Kozan"),
+    # Konya
+    "selcuklu": ("Konya", "Selçuklu"), "meram": ("Konya", "Meram"), "karatay": ("Konya", "Karatay"),
+    "eregli": ("Konya", "Ereğli"), "aksehir": ("Konya", "Akşehir"), "beysehir": ("Konya", "Beyşehir"),
+    # Gaziantep
+    "sahinbey": ("Gaziantep", "Şahinbey"), "sehitkamil": ("Gaziantep", "Şehitkamil"), "nizip": ("Gaziantep", "Nizip"),
+    "islahiye": ("Gaziantep", "İslahiye"),
+    # Şanlıurfa
+    "haliliye": ("Şanlıurfa", "Haliliye"), "eyyubiye": ("Şanlıurfa", "Eyyübiye"), "karakopru": ("Şanlıurfa", "Karaköprü"),
+    "siverek": ("Şanlıurfa", "Siverek"), "viransehir": ("Şanlıurfa", "Viranşehir"), "birecik": ("Şanlıurfa", "Birecik"),
+    "suruc": ("Şanlıurfa", "Suruç"), "ceylanpinar": ("Şanlıurfa", "Ceylanpınar"),
+    # Muğla
+    "bodrum": ("Muğla", "Bodrum"), "fethiye": ("Muğla", "Fethiye"), "marmaris": ("Muğla", "Marmaris"),
+    "mentese": ("Muğla", "Menteşe"), "milas": ("Muğla", "Milas"), "datca": ("Muğla", "Datça"),
+    # Aydın
+    "efeler": ("Aydın", "Efeler"), "kusadasi": ("Aydın", "Kuşadası"), "didim": ("Aydın", "Didim"),
+    "soke": ("Aydın", "Söke"), "nazilli": ("Aydın", "Nazilli"),
+    # Kocaeli
+    "izmit": ("Kocaeli", "İzmit"), "gebze": ("Kocaeli", "Gebze"), "darica": ("Kocaeli", "Darıca"),
+    "korfez": ("Kocaeli", "Körfez"), "golcuk": ("Kocaeli", "Gölcük"),
+    # Tekirdağ
+    "suleymanpasa": ("Tekirdağ", "Süleymanpaşa"), "corlu": ("Tekirdağ", "Çorlu"), "cerkezkoy": ("Tekirdağ", "Çerkezköy"),
+    # Balıkesir
+    "bandirma": ("Balıkesir", "Bandırma"), "edremit": ("Balıkesir", "Edremit"), "ayvalik": ("Balıkesir", "Ayvalık"),
+    # Mersin
+    "tarsus": ("Mersin", "Tarsus"), "anamur": ("Mersin", "Anamur"), "silifke": ("Mersin", "Silifke"),
+    # Hatay
+    "iskenderun": ("Hatay", "İskenderun"), "antakya": ("Hatay", "Antakya"), "dortyol": ("Hatay", "Dörtyol"),
+    # Diyarbakır
+    "baglar": ("Diyarbakır", "Bağlar"), "kayapinar": ("Diyarbakır", "Kayapınar"), "sur": ("Diyarbakır", "Sur"),
+    "ergani": ("Diyarbakır", "Ergani"), "bismil": ("Diyarbakır", "Bismil"),
+    # Trabzon
+    "ortahisar": ("Trabzon", "Ortahisar"), "akcaabat": ("Trabzon", "Akçaabat"), "yomra": ("Trabzon", "Yomra"),
+    # Samsun
+    "ilkadim": ("Samsun", "İlkadım"), "atakum": ("Samsun", "Atakum"), "bafra": ("Samsun", "Bafra"), "carsamba": ("Samsun", "Çarşamba"),
+    # Manisa
+    "yunusemre": ("Manisa", "Yunusemre"), "akhisar": ("Manisa", "Akhisar"), "turgutlu": ("Manisa", "Turgutlu"), "salihli": ("Manisa", "Salihli"),
+    # Mardin
+    "artuklu": ("Mardin", "Artuklu"), "kiziltepe": ("Mardin", "Kızıltepe"), "midyat": ("Mardin", "Midyat"), "nusaybin": ("Mardin", "Nusaybin"),
+    # Şırnak & Hakkari
+    "cizre": ("Şırnak", "Cizre"), "silopi": ("Şırnak", "Silopi"), "yuksekova": ("Hakkari", "Yüksekova"),
+    # Kahramanmaraş
+    "elbistan": ("Kahramanmaraş", "Elbistan"), "afsin": ("Kahramanmaraş", "Afşin"),
+    # Rize, Giresun, Ordu
+    "cayeli": ("Rize", "Çayeli"), "bulancak": ("Giresun", "Bulancak"), "unye": ("Ordu", "Ünye"), "fatsa": ("Ordu", "Fatsa")
+}
+
 _TR_NORM_MAP = str.maketrans({
     "ç": "c", "Ç": "c", "ğ": "g", "Ğ": "g", "ı": "i", "I": "i", "İ": "i",
     "ö": "o", "Ö": "o", "ş": "s", "Ş": "s", "ü": "u", "Ü": "u", "â": "a", "Â": "a"
 })
 
 _AMBIGUOUS_PROVINCES = {"van", "mus", "ordu", "rize", "bolu", "kars", "siirt", "usak", "agri", "aydin", "bartin"}
+_AMBIGUOUS_DISTRICTS = {"sur", "tut", "kas", "kumlu"}
 
 
-def detect_location_from_text(text: str, hashtags: List[str]) -> Tuple[str, str]:
+def detect_location_from_text(
+    text: str, 
+    hashtags: Optional[List[str]] = None,
+    author_name: str = "",
+    screen_name: str = ""
+) -> Tuple[str, str]:
     """
-    Tweet metninden ve hashtag'lerden 81 il bilgisini (city, district) tespit eder.
-    Otonom montaj motorunun il bazlı Instagram hesabı ve şablon eşleştirmesi için kullanılır.
+    Tweet metninden, hashtag'lerden ve yazar/kanal profilinden 81 il ve ilçe (city, district) bilgisini tespit eder.
+    1. Hashtag'lerde ilçe ve il kontrolü
+    2. Metin içinde ilçe tespiti (Örn: "Kahta'da trafik kazası", "Alanya'da yangın")
+    3. Metin içinde 81 il tespiti (Örn: "Adıyaman'da kuvvetli yağış")
+    4. Yazar adı / handle tespiti (Örn: @kahtaguncel, Kahta Belediyesi, Adıyaman Haber)
     """
-    if not text and not hashtags:
-        return "", ""
+    hashtags_list = hashtags or []
+    norm_hashtags = {h.translate(_TR_NORM_MAP).lower() for h in hashtags_list if h}
 
-    norm_hashtags = {h.translate(_TR_NORM_MAP).lower() for h in (hashtags or []) if h}
+    # 1. KADEME: Hashtag Kontrolü (İlçe ve İl)
+    for d_key, (c_name, d_name) in TURKISH_DISTRICT_MAP.items():
+        if d_key in norm_hashtags:
+            return c_name, d_name
+
     for city in TURKISH_PROVINCES:
         city_norm = city.translate(_TR_NORM_MAP).lower()
         if city_norm in norm_hashtags:
             return city, "Merkez"
 
+    # 2. KADEME: Metin İçi İlçe Tespiti (Öncelikli)
     norm_text = (text or "").translate(_TR_NORM_MAP).lower()
+    for d_key, (c_name, d_name) in TURKISH_DISTRICT_MAP.items():
+        if d_key in _AMBIGUOUS_DISTRICTS:
+            pattern = rf"\b{re.escape(d_key)}(?:'(?:da|de|ta|te|ya|ye|a|e|nin|nun|in|un)\b|\s+(?:ilcesi|kaymakamligi|belediyesi)\b)"
+        else:
+            pattern = rf"\b{re.escape(d_key)}(?:'[a-z]+|\b)"
+        if re.search(pattern, norm_text):
+            return c_name, d_name
+
+    # 3. KADEME: Metin İçi İl Tespiti
     for city in TURKISH_PROVINCES:
         city_norm = city.translate(_TR_NORM_MAP).lower()
         if city_norm in _AMBIGUOUS_PROVINCES:
-            # Kısa veya eş sesli il isimlerinde kesme işareti veya kurumsal bağlam ara
             pattern = rf"\b{re.escape(city_norm)}(?:'(?:da|de|ta|te|dan|den|a|e|nin|nun|in|un)\b|\s+(?:valiligi|belediyesi|emniyet|jandarma|ili|ilinde)\b)"
             if re.search(pattern, norm_text):
                 return city, "Merkez"
@@ -257,6 +364,22 @@ def detect_location_from_text(text: str, hashtags: List[str]) -> Tuple[str, str]
             pattern = rf"\b{re.escape(city_norm)}(?:'[a-z]+|\b)"
             if re.search(pattern, norm_text):
                 return city, "Merkez"
+
+    # 4. KADEME: Yazar Bilgisi / Hesap Adı Kontrolü (@kahtahaber, Adıyaman Valiliği vb.)
+    combined_author = f"{author_name} {screen_name}".translate(_TR_NORM_MAP).lower()
+    if combined_author.strip():
+        for d_key, (c_name, d_name) in TURKISH_DISTRICT_MAP.items():
+            if re.search(rf"\b{re.escape(d_key)}\b", combined_author):
+                return c_name, d_name
+        for city in TURKISH_PROVINCES:
+            city_norm = city.translate(_TR_NORM_MAP).lower()
+            if city_norm in _AMBIGUOUS_PROVINCES:
+                pattern = rf"\b{re.escape(city_norm)}(?:valiligi|belediyesi|ajans|haber)\b"
+                if re.search(pattern, combined_author):
+                    return city, "Merkez"
+            else:
+                if re.search(rf"\b{re.escape(city_norm)}\b", combined_author):
+                    return city, "Merkez"
 
     return "", ""
 
@@ -394,7 +517,7 @@ def extract_full_news_data(
     primary_media_url = primary_video_url or primary_image_url
     primary_media_type = "VIDEO" if primary_video_url else ("IMAGE" if primary_image_url else "NONE")
     author_display = author_info.get("name") or author_info.get("username") or "X (Twitter)"
-    detected_city, detected_district = detect_location_from_text(effective_text, hashtags)
+    detected_city, detected_district = detect_location_from_text(effective_text, hashtags, author_display, author_username)
 
     # Eksiksiz Firestore Dokümanı
     doc_payload = {
