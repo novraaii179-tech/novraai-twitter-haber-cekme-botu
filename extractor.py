@@ -210,6 +210,57 @@ def extract_author_details(tweet: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+TURKISH_PROVINCES = [
+    "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya",
+    "Ardahan", "Artvin", "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik",
+    "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa", "Çanakkale", "Çankırı", "Çorum",
+    "Denizli", "Diyarbakır", "Düzce", "Edirne", "Elazığ", "Erzincan", "Erzurum", "Eskişehir",
+    "Gaziantep", "Giresun", "Gümüşhane", "Hakkari", "Hatay", "Iğdır", "Isparta", "İstanbul",
+    "İzmir", "Kahramanmaraş", "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kırıkkale",
+    "Kırklareli", "Kırşehir", "Kilis", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa",
+    "Mardin", "Mersin", "Muğla", "Muş", "Nevşehir", "Niğde", "Ordu", "Osmaniye",
+    "Rize", "Sakarya", "Samsun", "Siirt", "Sinop", "Sivas", "Şanlıurfa", "Şırnak",
+    "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak"
+]
+
+_TR_NORM_MAP = str.maketrans({
+    "ç": "c", "Ç": "c", "ğ": "g", "Ğ": "g", "ı": "i", "I": "i", "İ": "i",
+    "ö": "o", "Ö": "o", "ş": "s", "Ş": "s", "ü": "u", "Ü": "u", "â": "a", "Â": "a"
+})
+
+_AMBIGUOUS_PROVINCES = {"van", "mus", "ordu", "rize", "bolu", "kars", "siirt", "usak", "agri", "aydin", "bartin"}
+
+
+def detect_location_from_text(text: str, hashtags: List[str]) -> Tuple[str, str]:
+    """
+    Tweet metninden ve hashtag'lerden 81 il bilgisini (city, district) tespit eder.
+    Otonom montaj motorunun il bazlı Instagram hesabı ve şablon eşleştirmesi için kullanılır.
+    """
+    if not text and not hashtags:
+        return "", ""
+
+    norm_hashtags = {h.translate(_TR_NORM_MAP).lower() for h in (hashtags or []) if h}
+    for city in TURKISH_PROVINCES:
+        city_norm = city.translate(_TR_NORM_MAP).lower()
+        if city_norm in norm_hashtags:
+            return city, "Merkez"
+
+    norm_text = (text or "").translate(_TR_NORM_MAP).lower()
+    for city in TURKISH_PROVINCES:
+        city_norm = city.translate(_TR_NORM_MAP).lower()
+        if city_norm in _AMBIGUOUS_PROVINCES:
+            # Kısa veya eş sesli il isimlerinde kesme işareti veya kurumsal bağlam ara
+            pattern = rf"\b{re.escape(city_norm)}(?:'(?:da|de|ta|te|dan|den|a|e|nin|nun|in|un)\b|\s+(?:valiligi|belediyesi|emniyet|jandarma|ili|ilinde)\b)"
+            if re.search(pattern, norm_text):
+                return city, "Merkez"
+        else:
+            pattern = rf"\b{re.escape(city_norm)}(?:'[a-z]+|\b)"
+            if re.search(pattern, norm_text):
+                return city, "Merkez"
+
+    return "", ""
+
+
 def extract_full_news_data(
     raw_tweet_item: Dict[str, Any], 
     list_config: Any, 
@@ -336,6 +387,15 @@ def extract_full_news_data(
     list_id = getattr(list_config, "list_id", "")
     list_url = getattr(list_config, "url", f"https://x.com/i/lists/{list_id}")
 
+    # Otonom Montaj (AutoPilot) & Çapraz Platform (Web + Android) Standart Alanları
+    effective_text = clean_text or full_text or ""
+    primary_image_url = images[0] if images else ""
+    primary_video_url = videos[0] if videos else ""
+    primary_media_url = primary_video_url or primary_image_url
+    primary_media_type = "VIDEO" if primary_video_url else ("IMAGE" if primary_image_url else "NONE")
+    author_display = author_info.get("name") or author_info.get("username") or "X (Twitter)"
+    detected_city, detected_district = detect_location_from_text(effective_text, hashtags)
+
     # Eksiksiz Firestore Dokümanı
     doc_payload = {
         "tweet_id": tweet_id,
@@ -361,6 +421,22 @@ def extract_full_news_data(
         "list_name": category_name,
         "list_id": list_id,
         "list_url": list_url,
+
+        # Otonom Montaj (AutoPilot) & Çapraz Platform (Web + Android) Standart Alanları
+        "is_auto_montaged": False,
+        "title": (effective_text[:90] + "...") if len(effective_text) > 90 else effective_text,
+        "description": effective_text,
+        "mediaUrl": primary_media_url,
+        "imageUrl": primary_image_url,
+        "videoUrl": primary_video_url,
+        "mediaType": primary_media_type,
+        "sourceName": author_display,
+        "source": author_display,
+        "sourceUrl": source_url,
+        "city": detected_city,
+        "district": detected_district,
+        "il": detected_city,
+        "ilce": detected_district,
 
         # Tarihler & TTL (2 Günlük Silme için)
         "created_at": created_at_raw,

@@ -57,10 +57,18 @@ class Database:
             for coll_name in target_collections:
                 doc_ref = self.db.collection(coll_name).document(tweet_id)
                 existing = doc_ref.get()
+                doc_payload = dict(data_to_save)
                 if existing.exists:
-                    doc_ref.set(data_to_save, merge=True)
+                    existing_data = existing.to_dict() or {}
+                    if "is_auto_montaged" in existing_data:
+                        doc_payload["is_auto_montaged"] = bool(existing_data["is_auto_montaged"])
+                    else:
+                        doc_payload["is_auto_montaged"] = False
+                    doc_ref.set(doc_payload, merge=True)
                 else:
-                    doc_ref.set(data_to_save)
+                    doc_payload["is_auto_montaged"] = False
+                    doc_payload["createdAt"] = firestore.SERVER_TIMESTAMP
+                    doc_ref.set(doc_payload)
                     is_new = True
                 print(f"      ✓ [FIRESTORE] '{coll_name}/{tweet_id}' ({'Yeni' if is_new else 'Güncellendi'})")
 
