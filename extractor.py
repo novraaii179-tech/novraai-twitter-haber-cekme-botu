@@ -314,7 +314,10 @@ _TR_NORM_MAP = str.maketrans({
 })
 
 _AMBIGUOUS_PROVINCES = {"van", "mus", "ordu", "rize", "bolu", "kars", "siirt", "usak", "agri", "aydin", "bartin"}
-_AMBIGUOUS_DISTRICTS = {"sur", "tut", "kas", "kumlu"}
+_AMBIGUOUS_DISTRICTS = {
+    "sur", "tut", "kas", "kumlu", "kartal", "fatih", "korfez", "cesme",
+    "kemer", "of", "bor", "kale", "bulanik", "ovacik", "cinar", "saray", "yazihan", "mut"
+}
 
 
 def detect_location_from_text(
